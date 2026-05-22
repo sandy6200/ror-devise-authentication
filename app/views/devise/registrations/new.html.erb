@@ -1,0 +1,64 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="row w-100">
+    <div class="col-md-4"></div>
+    <div class="col-md-4">
+      <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h2 class="text-center fw-bold mb-4">
+          Sign Up
+        </h2>
+        <%= form_for(resource,
+          as: resource_name,
+          url: registration_path(resource_name)) do |f| %>
+          <!-- Error Messages -->
+          <%= render "devise/shared/error_messages",
+              resource: resource %>
+          <!-- Email -->
+          <div class="mb-3">
+            <%= f.label :email,
+              class: "form-label fw-semibold" %>
+            <%= f.email_field :email,
+              autofocus: true,
+              autocomplete: "email",
+              class: "form-control form-control-lg",
+              placeholder: "Enter your email" %>
+          </div>
+          <!-- Password -->
+          <div class="mb-3">
+            <%= f.label :password,
+              class: "form-label fw-semibold" %>
+            <% if @minimum_password_length %>
+              <small class="text-muted d-block mb-2">
+                Minimum
+                <%= @minimum_password_length %>
+                characters
+              </small>
+            <% end %>
+            <%= f.password_field :password,
+              autocomplete: "new-password",
+              class: "form-control form-control-lg",
+              placeholder: "Create password" %>
+          </div>
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <%= f.label :password_confirmation,
+              class: "form-label fw-semibold" %>
+            <%= f.password_field :password_confirmation,
+              autocomplete: "new-password",
+              class: "form-control form-control-lg",
+              placeholder: "Confirm password" %>
+          </div>
+          <!-- Submit Button -->
+          <div class="d-grid">
+            <%= f.submit "Sign Up",
+              class: "btn btn-dark btn-lg rounded-3" %>
+          </div>
+        <% end %>
+        <!-- Devise Links -->
+        <div class="text-center mt-3">
+          <%= render "devise/shared/links" %>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4"></div>
+  </div>
+</div>
